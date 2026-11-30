@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MYPASS Case Study | SYSTEM.ENG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./project.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="홈으로 이동">
+        <span class="brand-code">&lt;/&gt;</span>
+        <span class="brand-name">SYSTEM.ENG</span>
+      </a>
+
+      <nav class="nav-links" aria-label="메인 메뉴">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="project-mypass.html" class="nav-link active">PROJECT</a>
+        <a href="project-mypass.html#troubleshooting" class="nav-link">ENGINEERING</a>
+        <a href="index.html#tech-stack" class="nav-link">TECH STACK</a>
+        <a href="index.html#about" class="nav-link">ABOUT</a>
+        <a href="index.html#contact" class="nav-link">CONTACT</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-print" id="printPdfBtn">PDF 저장</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 개요 -->
+    <section class="case-hero">
+      <div class="container">
+        <a href="index.html" class="back-link mono">← 포트폴리오 홈</a>
+        <span class="section-eyebrow mono">CASE STUDY · BACKEND &amp; INFRA</span>
+        <h1 class="case-title">
+          MYPASS<br />
+          단일 EC2 기반 AI 모의면접 서비스 운영
+        </h1>
+        <p class="case-lead">
+          AI 모의면접 웹 서비스의 <strong>백엔드 API</strong>와 <strong>서버 인프라</strong>를 맡았습니다.
+        </p>
+
+        <dl class="meta-grid">
+          <div>
+            <dt>담당</dt>
+            <dd>백엔드 · 인프라</dd>
+          </div>
+          <div>
+            <dt>형태</dt>
+            <dd>팀 프로젝트</dd>
+          </div>
+          <div>
+            <dt>환경</dt>
+            <dd>AWS EC2 · Ubuntu 24.04</dd>
+          </div>
+          <div>
+            <dt>기술</dt>
+            <dd>Spring Boot · nginx · MySQL</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 역할 -->
+    <section class="case-section" id="role">
+      <div class="container">
+        <span class="section-eyebrow mono">01 MY ROLE</span>
+        <h2>담당 범위</h2>
+        <div class="role-grid">
+          <article class="role-card">
+            <h3>백엔드</h3>
+            <ul>
+              <li>Spring Boot REST API</li>
+              <li>Spring Security + JWT 인증</li>
+              <li>JPA 엔티티 · 스키마 검증</li>
+              <li>PDF 텍스트 추출 · LLM 연동</li>
+            </ul>
+          </article>
+          <article class="role-card">
+            <h3>인프라</h3>
+            <ul>
+              <li>EC2 단일 서버 구성</li>
+              <li>nginx HTTPS · 정적 서빙 · API 프록시</li>
+              <li>배포 · 재기동 절차 정리</li>
+              <li>장애 복구 · 비밀값 분리</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 아키텍처 -->
+    <section class="case-section alt" id="architecture">
+      <div class="container">
+        <span class="section-eyebrow mono">02 ARCHITECTURE</span>
+        <h2>전체 구성</h2>
+
+        <figure class="arch-figure">
+          <img src="./assets/mypass-architecture.png" alt="MYPASS 전체 아키텍처 다이어그램" />
+          <figcaption>브라우저 → nginx(HTTPS) → Spring Boot → MySQL · 외부 LLM·TTS 연동</figcaption>
+        </figure>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <span>1</span>
+            <p>브라우저 → nginx <code>:8080</code></p>
+          </div>
+          <div class="flow-step">
+            <span>2</span>
+            <p><code>/</code> 정적 파일 · <code>/api/*</code> 프록시</p>
+          </div>
+          <div class="flow-step">
+            <span>3</span>
+            <p>Spring Boot <code>:8081</code> → MySQL</p>
+          </div>
+          <div class="flow-step">
+            <span>4</span>
+            <p>질문 생성 · TTS는 외부 API 호출</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 데이터 · API -->
+    <section class="case-section" id="data">
+      <div class="container">
+        <span class="section-eyebrow mono">03 DATA &amp; API</span>
+        <h2>데이터 · API 원칙</h2>
+        <ul class="plain-list">
+          <li>MySQL 8.0 · 테이블 7개, <code>schema.sql</code>로 관리</li>
+          <li><code>ddl-auto: validate</code>로 엔티티와 DB 불일치를 기동 시 감지</li>
+          <li>인증은 Bearer 토큰, 에러는 안내 문구만 응답</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 트러블슈팅 -->
+    <section class="case-section alt" id="troubleshooting">
+      <div class="container">
+        <span class="section-eyebrow mono">04 TROUBLESHOOTING</span>
+        <h2>재기동 후 API 장애</h2>
+
+        <div class="four-step-grid">
+          <article class="step-card step-symptom">
+            <div class="step-header mono">01 SYMPTOM</div>
+            <h3>EC2 재기동 후 502</h3>
+            <p>
+              <code>http://&lt;IP&gt;:8080/api/health</code>가 Spring이 아닌 nginx 오류를 반환했습니다.
+            </p>
+          </article>
+
+          <article class="step-card step-cause">
+            <div class="step-header mono">02 ROOT CAUSE</div>
+            <h3>자동 기동 없음 · 포트 혼동</h3>
+            <p>
+              <code>backend.jar</code>가 수동 실행이라 재부팅 후 미기동. 8080은 nginx, 앱은 8081.
+            </p>
+          </article>
+
+          <article class="step-card step-decision">
+            <div class="step-header mono">03 DECISION</div>
+            <h3>수동 복구 → systemd 예정</h3>
+            <p>
+              jar를 재기동해 즉시 복구하고, 부팅 시 자동 기동(systemd)은 다음 과제로 남겼습니다.
+            </p>
+          </article>
+
+          <article class="step-card step-validation">
+            <div class="step-header mono">04 VALIDATION</div>
+            <h3>health로 검증</h3>
+            <p>
+              <code>127.0.0.1:8081/api/health</code>와 외부 HTTPS 8080 모두 <code>{"status":"ok"}</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 보안 -->
+    <section class="case-section" id="security">
+      <div class="container">
+        <span class="section-eyebrow mono">05 SECURITY</span>
+        <h2>보안 · 설정</h2>
+        <div class="sec-grid">
+          <article class="pillar-card">
+            <span class="pillar-num mono">01</span>
+            <h3>인증</h3>
+            <p>Spring Security + JWT 필터</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num mono">02</span>
+            <h3>비밀값 분리</h3>
+            <p>DB 비밀번호 · API 키는 저장소 밖에서 주입</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num mono">03</span>
+            <h3>접근 제한</h3>
+            <p>CORS 출처 지정 · DB는 localhost만</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-num mono">04</span>
+            <h3>자원 관리</h3>
+            <p>SSH 키는 로컬 보관 · 미사용 시 인스턴스 중지</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 결과 · 회고 -->
+    <section class="case-section alt" id="retro">
+      <div class="container">
+        <span class="section-eyebrow mono">06 RESULT</span>
+        <h2>결과 · 다음 계획</h2>
+        <div class="retro-grid">
+          <article class="strip-card">
+            <h3>결과</h3>
+            <ul class="plain-list">
+              <li>내부 · 외부 health 정상 확인</li>
+              <li>재기동 절차 문서화</li>
+            </ul>
+          </article>
+          <article class="strip-card">
+            <h3>다음 계획</h3>
+            <ul class="plain-list">
+              <li>systemd로 자동 기동</li>
+              <li>탄력적 IP 또는 도메인 연결</li>
+              <li>업로드 파일 S3 이전 검토</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="case-nav">
+          <a href="index.html" class="btn btn-ghost">← 포트폴리오 홈</a>
+          <a
+            href="https://github.com/kimhyeri-hub/mypass"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="mono">© 2026 SYSTEM.ENG</span>
+      <span>MYPASS Case Study</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

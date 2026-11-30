@@ -1,0 +1,304 @@
+/* MYPASS Case Study 전용 스타일 (styles.css 변수 재사용) */
+
+.back-link {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+  transition: color 0.18s ease;
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+.case-hero {
+  padding: 56px 0 44px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-title {
+  margin: 10px 0 14px;
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 800;
+  line-height: 1.26;
+  letter-spacing: -0.03em;
+}
+
+.case-lead {
+  margin: 0;
+  max-width: 720px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.case-lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.meta-grid div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.meta-grid dt {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted-light);
+  margin-bottom: 4px;
+}
+
+.meta-grid dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.case-section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.case-section.alt {
+  background: var(--surface);
+}
+
+.case-section h2 {
+  margin: 6px 0 20px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.two-col > p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.check-list li {
+  position: relative;
+  padding: 12px 14px 12px 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.check-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 14px;
+  top: 11px;
+  color: var(--emerald);
+  font-weight: 800;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.role-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.role-card h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.role-card ul,
+.plain-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.role-card li,
+.plain-list li {
+  margin-bottom: 8px;
+}
+
+.note {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--muted-light);
+}
+
+/* Architecture */
+.arch-figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.arch-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.arch-figure figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted-light);
+  text-align: center;
+}
+
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.flow-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.flow-step > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.flow-step p {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Troubleshooting cards: 공통 스타일은 styles.css의 .step-card 사용 */
+.case-section .step-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.case-section .step-card li {
+  margin-bottom: 6px;
+}
+
+.case-section .four-step-grid {
+  align-items: stretch;
+}
+
+.case-section .step-card h3 {
+  margin-bottom: 10px;
+}
+
+/* Security */
+.sec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* Retro */
+.retro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.case-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+@media (max-width: 960px) {
+  .meta-grid,
+  .flow-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .two-col,
+  .role-grid,
+  .sec-grid,
+  .retro-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .meta-grid,
+  .flow-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .back-link,
+  .case-nav {
+    display: none !important;
+  }
+
+  .case-section,
+  .case-hero {
+    padding: 24px 0;
+  }
+
+  .arch-figure,
+  .role-card,
+  .step-card,
+  .pillar-card,
+  .strip-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
