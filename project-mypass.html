@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MYPASS Case Study | SYSTEM.ENG</title>
+  <title>MYPASS Case Study | 오종하</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -16,15 +16,15 @@
     crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
   />
-  <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./project.css" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./project.css?v=2" />
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand-logo" aria-label="홈으로 이동">
         <span class="brand-code">&lt;/&gt;</span>
-        <span class="brand-name">SYSTEM.ENG</span>
+        <span class="brand-name">오종하</span>
       </a>
 
       <nav class="nav-links" aria-label="메인 메뉴">
@@ -112,8 +112,13 @@
         <h2>전체 구성</h2>
 
         <figure class="arch-figure">
-          <img src="./assets/mypass-architecture.png" alt="MYPASS 전체 아키텍처 다이어그램" />
+          <img src="./assets/mypass-architecture.png?v=2" alt="MYPASS 전체 아키텍처 다이어그램" />
           <figcaption>브라우저 → nginx(HTTPS) → Spring Boot → MySQL · 외부 LLM·TTS 연동</figcaption>
+        </figure>
+
+        <figure class="arch-figure demo-video">
+          <video controls playsinline preload="metadata" src="./assets/mypass-demo.mp4"></video>
+          <figcaption>시연 영상 · 면접 질문 생성부터 답변 평가까지 (2분 8초)</figcaption>
         </figure>
 
         <div class="flow-steps">
@@ -239,7 +244,6 @@
             <h3>다음 계획</h3>
             <ul class="plain-list">
               <li>systemd로 자동 기동</li>
-              <li>탄력적 IP 또는 도메인 연결</li>
               <li>업로드 파일 S3 이전 검토</li>
             </ul>
           </article>
@@ -260,13 +264,11 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="mono">© 2026 SYSTEM.ENG</span>
+      <span class="mono">© 2026 오종하</span>
       <span>MYPASS Case Study</span>
     </div>
   </footer>
 
-  <script>
-    document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
-  </script>
+  <script src="./print-all.js?v=1"></script>
 </body>
 </html>

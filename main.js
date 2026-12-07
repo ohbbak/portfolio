@@ -93,9 +93,5 @@ document.addEventListener('DOMContentLoaded', () => {
     revealItems.forEach((el) => el.classList.add('visible'));
   }
 
-  // 4. PDF 저장
-  const printBtn = document.getElementById('printPdfBtn');
-  if (printBtn) {
-    printBtn.addEventListener('click', () => window.print());
-  }
+  // PDF 저장(홈 + 상세 통합)은 print-all.js에서 처리
 });

@@ -622,6 +622,28 @@ code {
   color: var(--muted);
 }
 
+.about-meta {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
+.about-meta div {
+  display: flex;
+  gap: 12px;
+}
+
+.about-meta dt {
+  min-width: 40px;
+  color: var(--muted-light);
+}
+
+.about-meta dd {
+  margin: 0;
+  font-weight: 600;
+}
+
 .contact-links {
   display: flex;
   flex-direction: column;
@@ -702,6 +724,25 @@ code {
 @media (max-width: 600px) {
   .trouble-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* 통합 PDF 저장용 (print-all.js가 다른 페이지 내용을 임시로 붙임) */
+.print-extra {
+  display: none;
+}
+
+@media print {
+  .print-extra {
+    display: block;
+  }
+
+  .print-extra.print-after {
+    break-before: page;
+  }
+
+  .print-extra.print-before {
+    break-after: page;
   }
 }
 

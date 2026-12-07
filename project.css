@@ -177,6 +177,18 @@
   border-radius: 10px;
 }
 
+.demo-video {
+  margin-top: 24px;
+}
+
+.demo-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #000;
+}
+
 .arch-figure figcaption {
   margin-top: 12px;
   font-size: 13px;
@@ -291,6 +303,10 @@
   .case-section,
   .case-hero {
     padding: 24px 0;
+  }
+
+  .demo-video {
+    display: none !important;
   }
 
   .arch-figure,
