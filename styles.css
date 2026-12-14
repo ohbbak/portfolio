@@ -186,6 +186,17 @@ code {
 }
 
 /* Sections */
+.section,
+.case-section,
+.case-hero,
+#projects,
+#engineering,
+#tech-stack,
+#about,
+#contact {
+  scroll-margin-top: 80px;
+}
+
 .section {
   padding: 56px 0;
   border-bottom: 1px solid var(--border);
@@ -702,8 +713,17 @@ code {
 
 /* Responsive */
 @media (max-width: 960px) {
+  .nav-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
   .nav-links {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    order: 3;
+    width: 100%;
   }
 
   .pillars-grid,
@@ -727,26 +747,16 @@ code {
   }
 }
 
-/* 통합 PDF 저장용 (print-all.js가 다른 페이지 내용을 임시로 붙임) */
-.print-extra {
-  display: none;
+/* 인쇄 시 브라우저가 넣는 날짜·제목·주소를 숨김 */
+@page {
+  margin: 0;
 }
 
 @media print {
-  .print-extra {
-    display: block;
+  body {
+    padding: 12mm 12mm 14mm;
   }
 
-  .print-extra.print-after {
-    break-before: page;
-  }
-
-  .print-extra.print-before {
-    break-after: page;
-  }
-}
-
-@media print {
   .navbar,
   .btn-print,
   .hero-cta,
@@ -782,14 +792,33 @@ code {
 
   .hero,
   .section {
-    padding: 24px 0;
+    padding: 16px 0;
+  }
+
+  .section,
+  .case-hero,
+  .case-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .section h2,
+  .case-section h2,
+  .case-title,
+  .section-eyebrow {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   .pillar-card,
   .step-card,
   .project-card,
-  .strip-card {
+  .strip-card,
+  .role-card,
+  .stack-group,
+  .arch-figure {
     break-inside: avoid;
+    page-break-inside: avoid;
     box-shadow: none;
   }
 }

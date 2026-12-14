@@ -19,20 +19,37 @@
 }
 
 .case-title {
-  margin: 10px 0 14px;
+  margin: 10px 0 8px;
   font-size: clamp(26px, 3.4vw, 38px);
   font-weight: 800;
   line-height: 1.26;
   letter-spacing: -0.03em;
 }
 
+.case-kicker {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.case-intro {
+  max-width: 760px;
+}
+
+.case-intro p,
 .case-lead {
-  margin: 0;
-  max-width: 720px;
+  margin: 0 0 12px;
   font-size: 16px;
   color: var(--muted);
 }
 
+.case-intro p:last-child,
+.case-lead {
+  margin-bottom: 0;
+}
+
+.case-intro strong,
 .case-lead strong {
   color: var(--ink);
   font-weight: 600;
@@ -302,7 +319,7 @@
 
   .case-section,
   .case-hero {
-    padding: 24px 0;
+    padding: 16px 0;
   }
 
   .demo-video {
