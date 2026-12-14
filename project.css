@@ -213,6 +213,43 @@
   text-align: center;
 }
 
+.decision-title {
+  margin: 28px 0 14px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.decision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.decision-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.decision-card h4 {
+  margin: 6px 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.decision-card p,
+.section-lead {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.section-lead {
+  margin: -8px 0 18px;
+  max-width: 760px;
+}
+
 .flow-steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -299,7 +336,8 @@
   .two-col,
   .role-grid,
   .sec-grid,
-  .retro-grid {
+  .retro-grid,
+  .decision-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -326,11 +364,17 @@
     display: none !important;
   }
 
+  #architecture {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
   .arch-figure,
   .role-card,
   .step-card,
   .pillar-card,
-  .strip-card {
+  .strip-card,
+  .decision-card {
     break-inside: avoid;
     box-shadow: none;
   }

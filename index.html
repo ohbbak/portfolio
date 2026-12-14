@@ -16,8 +16,8 @@
     crossorigin
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
   />
-  <link rel="stylesheet" href="./styles.css?v=11" />
-  <link rel="stylesheet" href="./project.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
+  <link rel="stylesheet" href="./project.css?v=6" />
 </head>
 <body>
   <header class="navbar">
@@ -104,19 +104,18 @@
         <p class="case-kicker">MYPASS · 단일 EC2 기반 AI 모의면접 서비스 운영</p>
         <div class="case-intro">
           <p>
-            MYPASS는 사용자가 자료를 올리면 AI가 면접 질문을 만들고, 답변을 받아 평가하는
-            <strong>AI 모의면접 웹 서비스</strong>입니다. 화면에서는 질문 생성, 답변, 음성 안내가 이어지고,
-            서버에서는 그 요청을 처리합니다.
+            MYPASS는 정해진 질문만 받는 면접이 아니라, 사용자가 올린 이력서와 프로젝트 자료를 바탕으로
+            질문을 만들고 답변을 평가하려는 <strong>AI 모의면접 웹 서비스</strong>입니다.
+            알고 있는 내용을 면접에서 직접 설명할 수 있게 하는 것이 목표입니다.
+          </p>
+          <p>
+            사용 흐름은 <strong>자료 업로드 → 질문 생성 → 답변 → 꼬리질문 → 평가</strong>입니다.
+            화면에서는 이 순서로 면접이 이어지고, 서버는 질문 생성, 답변 처리, 음성 안내를 맡습니다.
           </p>
           <p>
             저는 이 팀 프로젝트에서 <strong>백엔드 API</strong>와 <strong>서버 인프라</strong>를 맡았습니다.
-            기능을 나열하기보다, 서비스를 EC2 한 대에 올려 <strong>배포하고, 끊기면 원인을 확인하고, 다시 살리는</strong>
-            운영 과정을 이 포트폴리오의 중심으로 두었습니다.
-          </p>
-          <p>
-            요청은 브라우저에서 nginx로 들어오고, nginx가 화면 파일은 직접 주고 API만 Spring Boot로 넘깁니다.
-            Spring Boot는 MySQL에 데이터를 저장하며, 질문 생성과 음성 합성은 외부 API를 호출합니다.
-            아래에서는 담당 범위, 전체 구성, 데이터 원칙을 이어서 설명합니다.
+            이 포트폴리오는 화면 기능 목록보다, 서비스를 EC2 한 대에 올려
+            <strong>배포하고, 끊기면 원인을 확인하고, 다시 살리는</strong> 과정을 중심으로 적었습니다.
           </p>
         </div>
 
@@ -201,6 +200,30 @@
             <p>질문 생성 · TTS는 외부 API 호출</p>
           </div>
         </div>
+
+        <h3 class="decision-title">왜 이렇게 구성했는가</h3>
+        <div class="decision-grid">
+          <article class="decision-card">
+            <span class="pillar-num mono">01</span>
+            <h4>nginx로 화면과 API를 함께 처리</h4>
+            <p>프론트 서버를 따로 두지 않았습니다. 한 대의 서버에서 구성이 단순하고, 화면 파일은 nginx가 주고 API만 뒤로 넘기면 되기 때문입니다.</p>
+          </article>
+          <article class="decision-card">
+            <span class="pillar-num mono">02</span>
+            <h4>외부는 8080, 앱은 8081</h4>
+            <p>사용자는 nginx의 8080으로 들어오고, Spring Boot는 8081에서만 동작합니다. 외부에 앱 포트를 직접 열지 않고, API 요청만 프록시하기 위해서입니다.</p>
+          </article>
+          <article class="decision-card">
+            <span class="pillar-num mono">03</span>
+            <h4>HTTPS는 nginx에서 처리</h4>
+            <p>인증서와 HTTPS 종료를 nginx에 두었습니다. 앱은 내부에서 HTTP로 받고, 외부 접속만 HTTPS로 맞추기 위해서입니다.</p>
+          </article>
+          <article class="decision-card">
+            <span class="pillar-num mono">04</span>
+            <h4>비밀값은 저장소 밖에 둠</h4>
+            <p>DB 비밀번호와 API 키는 git에 넣지 않고 서버에서만 주입했습니다. 저장소가 공개되어도 키가 함께 올라가지 않게 하기 위해서입니다.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -221,6 +244,10 @@
       <div class="container reveal">
         <span class="section-eyebrow mono">ENGINEERING · TROUBLESHOOTING</span>
         <h2>재기동 후 API 장애</h2>
+        <p class="section-lead">
+          위 구성으로 운영하던 중, EC2를 껐다가 다시 켠 뒤 API가 응답하지 않았습니다.
+          아래는 그 장애를 증상, 원인, 결정, 검증 순서로 확인한 내용입니다.
+        </p>
 
         <div class="four-step-grid">
           <article class="step-card step-symptom">

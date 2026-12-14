@@ -816,9 +816,15 @@ code {
   .strip-card,
   .role-card,
   .stack-group,
-  .arch-figure {
+  .arch-figure,
+  .decision-card {
     break-inside: avoid;
     page-break-inside: avoid;
     box-shadow: none;
+  }
+
+  #architecture {
+    break-inside: auto;
+    page-break-inside: auto;
   }
 }
